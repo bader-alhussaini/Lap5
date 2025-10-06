@@ -1,0 +1,95 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>lap5</title>
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif; margin: 24px;}
+    .card{border:1px solid #ccc; padding:16px; border-radius:8px; max-width:420px; margin-bottom:24px;}
+    .row{margin-top:8px;}
+    button{margin-right:8px; padding:6px 10px;}
+    .section-title{margin-top:0;}
+    .bold{font-weight:bold;}
+    .result{margin-top:8px;}
+    .list{white-space: pre-wrap;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 class="section-title">1) Welcome Message (Inline JS)</h2>
+    <div><span class="bold">Welcome Message:</span></div>
+    <div id="msg">Message to user</div>
+    <div class="row">
+      <button onclick="document.getElementById('msg').textContent='Welcome Student'">I am a student</button>
+      <button onclick="document.getElementById('msg').textContent='Welcome Teacher'">I am a teacher</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="section-title">2) Welcome Message (Functions)</h2>
+    <div><span class="bold">Welcome Message:</span></div>
+    <div id="msg2">Message to user</div>
+    <div class="row">
+      <button onclick="showStudent()">I am a student</button>
+      <button onclick="showTeacher()">I am a teacher</button>
+    </div>
+    <div class="row">
+      <button onclick="extShowStudent()">I am a student (external)</button>
+      <button onclick="extShowTeacher()">I am a teacher (external)</button>
+    </div>
+  </div>
+
+  <!-- 3) Sum form -->
+  <div class="card">
+    <h2 class="section-title">3) Sum Two Numbers</h2>
+    <form id="sumForm">
+      <label>
+        A:
+        <input type="number" id="a" required />
+      </label>
+      <label style="margin-left:12px;">
+        B:
+        <input type="number" id="b" required />
+      </label>
+      <button type="submit">Calculate</button>
+    </form>
+    <div class="result">Result: <span id="sumResult" class="bold">—</span></div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">4) Even Numbers from 1 to 100</h2>
+    <button id="printEvenBtn" type="button">Print Even Numbers</button>
+    <div id="evenList" class="list"></div>
+  </div>
+  <script>
+   
+    function showStudent(){
+      document.getElementById('msg2').textContent = 'Welcome Student';
+    }
+    function showTeacher(){
+      document.getElementById('msg2').textContent = 'Welcome Teacher';
+    }
+
+    function twoSum(a, b){
+      return Number(a) + Number(b);
+    }
+    document.getElementById('sumForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const a = document.getElementById('a').value;
+      const b = document.getElementById('b').value;
+      const s = twoSum(a, b);
+      document.getElementById('sumResult').textContent = s;
+      alert('Calculation done!');
+    });
+
+    document.getElementById('printEvenBtn').addEventListener('click', function(){
+      const evens = [];
+      for(let i=1;i<=100;i++){
+        if(i % 2 === 0){ evens.push(i); }
+      }
+      document.getElementById('evenList').textContent = evens.join(', ');
+    });
+  </script>
+  
+  <script src="lap5.js"></script>
+</body>
+</html>
